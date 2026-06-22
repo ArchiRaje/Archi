@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archi Calculator Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Calculator agent">
+        <div class="intro">
+          <p class="eyebrow">Archi Agent</p>
+          <h1>Mathematical calculator agent</h1>
+          <p class="summary">Ask for a percentage or arithmetic calculation and the agent will choose the calculator tool.</p>
+        </div>
+
+        <form id="agent-form" class="query-panel">
+          <label for="query">User input</label>
+          <div class="query-row">
+            <input id="query" name="query" type="text" value="calculate 20% of 8500" autocomplete="off" />
+            <button type="submit">Run Agent</button>
+          </div>
+        </form>
+
+        <section id="result" class="result-grid" hidden>
+          <article>
+            <span>Agent</span>
+            <strong id="task"></strong>
+          </article>
+          <article>
+            <span>Answer</span>
+            <strong id="answer"></strong>
+          </article>
+          <article>
+            <span>Tool</span>
+            <strong id="tool"></strong>
+          </article>
+          <article>
+            <span>Expression</span>
+            <strong id="expression"></strong>
+          </article>
+        </section>
+
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+    </main>
+    <script src="{{ url_for('static', path='/app.js') }}"></script>
+  </body>
+</html>
